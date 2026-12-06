@@ -103,15 +103,26 @@ function build(){
   var tn=$("tn").value.trim(),qt=$("qt").value.trim(),dp=$("dp").value.trim()||"English Department";
   var tl=parseInt($("tl").value,10);if(!(tl>=5&&tl<=240))tl=60;
   var out=radio("out"),ak=radio("ak"),N=out==="main"?"":out;
-  var outLine=out==="main"
-    ?"- Final mark: keep it out of the number of main questions. In the template, set the line var OUT_OF=...; to var OUT_OF=0;"
-    :"- Final mark: the student's mark must be converted to be out of "+N+". In the template, set the line var OUT_OF=...; to var OUT_OF="+N+";";
+  var outLine=(out==="main"
+    ?"- Final mark: keep it out of the number of main questions (no conversion). In the template, set the line var OUT_OF=...; to var OUT_OF=0;"
+    :"- Final mark: the student's mark must be converted to be out of "+N+". In the template, set the line var OUT_OF=...; to var OUT_OF="+N+";")
+    +" If the template has no OUT_OF line, add var OUT_OF=...; just above the line that starts var LIMIT=. In finishQuiz, replace the line if(window.SC)SC.submit(sc,mx,p); with the code in \"Answers in Schoology\" below (it already converts the mark: OUT_OF=0 means no conversion).";
+  var intLines=[
+"- Answers in Schoology: Schoology must show each student's answers under User Progress > Interactions. This is the only change allowed in scorm.js: change the start of the submit function from submit:function(score,max,pct){if(!ok)return; to submit:function(score,max,pct,det,cm){if(!ok)return; and, immediately before the code that sets cmi.core.lesson_status to completed, insert exactly this:",
+"if(det){for(var i=0;i<det.length;i++){var p=\"cmi.interactions.\"+i+\".\",d=det[i];api.LMSSetValue(p+\"id\",d.id);api.LMSSetValue(p+\"type\",\"choice\");api.LMSSetValue(p+\"correct_responses.0.pattern\",d.c);api.LMSSetValue(p+\"weighting\",\"1\");api.LMSSetValue(p+\"student_response\",d.r);api.LMSSetValue(p+\"result\",d.ok?\"correct\":\"wrong\")}}",
+"if(cm){api.LMSSetValue(\"cmi.comments\",cm)}",
+"  In index.html, inside finishQuiz, put this where if(window.SC)SC.submit(sc,mx,p); was (use the same main-or-bonus test that the template's scoring loop already uses in place of Q[j2].task<2):",
+"var OT=OUT_OF>0?OUT_OF:mx,fin=Math.round(sc/mx*OT*100)/100,det=[];",
+"for(var j2=0;j2<N;j2++){det.push({id:(Q[j2].task<2?\"Q\":\"Bonus\")+(j2+1),r:A[j2]>=0?\"abcd\".charAt(A[j2]):\"\",c:\"abcd\".charAt(Q[j2].a),ok:A[j2]===Q[j2].a})}",
+"if(window.SC)SC.submit(fin,OT,Math.round(fin/OT*100),det,\"Main \"+mc+\"/\"+mx+\", Bonus \"+bc+\"/\"+bt+\", Final \"+fin+\"/\"+OT);",
+"- Layout: the left panel is only for reading texts. Put the task instructions from my document (for example \"Instructions: ...\") only in the task description on the task's intro screen, shown once before the section starts, and never repeat them on the question screens. If a question has no reading text, hide the left panel so only the question and its choices show, full width. To do this, give those questions tx:\"\", add the CSS rules .split.nt{grid-template-columns:minmax(0,1fr)} .split.nt .tx{display:none} .split.nt>div:last-child{max-width:900px} at the end of the last style block, and in draw(), straight after the line that fills the left panel (if(lastTx!==q.tx){...}), add document.querySelector(\".split\").classList.toggle(\"nt\",!q.tx); Questions that do have a reading text keep the template's two-column layout unchanged."
+  ];
   var akLine={doc:"The answer key is inside my quiz document.",file:"The answer key is in a separate file that I attached.",paste:"I will paste the answer key in my next message. Wait for it before building."}[ak];
   var pts=out==="main"?"the number of main questions":N;
   return [
 "I have attached my quiz document and a SCORM template package (Quiz_Template_SCORM.zip). Convert my quiz into a SCORM 1.2 package for Schoology by reusing the template and replacing only the quiz content.",
 "",
-"- Keep the template's design, screens, timer, scoring and scorm.js exactly as they are. Change only: the quiz title, tasks, reading texts, questions, options, answer key, time limit, header line, footer teacher name and the OUT_OF value below.",
+"- Keep the template's design, screens, timer, scoring and scorm.js exactly as they are. Change only: the quiz title, tasks, reading texts, questions, options, answer key, time limit, header line, footer teacher name, the OUT_OF value below, and the three additions listed under \"Final mark\", \"Answers in Schoology\" and \"Layout\" below.",
 "- Copy all text word for word from my document. Do not correct, shorten or reword anything.",
 "- Quiz title: "+qt+".",
 "- Header line: Al-Rowad International Schools · "+dp+".",
@@ -120,10 +131,11 @@ function build(){
 "- "+akLine+" If any answer is missing, ask me. Never guess answers.",
 "- The section called \"Bonus Questions\" always has 3 questions. Every other question is a main question, and the number of main questions can be anything (for example 15, 17 or 18) in any number of tasks. Each question is 1 mark. The bonus marks cover mistakes in the main questions, and the score is capped at the main total (as the template already does).",
 outLine,
+intLines.join("\n"),
 "- After submission students see only \"Your quiz has been submitted.\" and a Close button.",
 "- If any question is not single-answer choice, or has an image or diagram you cannot reproduce, tell me before building.",
 "- Give me a ZIP with imsmanifest.xml, index.html and scorm.js at the root of the ZIP (not inside a folder). If you cannot create a ZIP, give me the three files in full and tell me to select the files and compress them.",
-"- Before giving me the ZIP, check that the question counts are right, every question has an answer, and a full-marks attempt reports "+(out==="main"?"the main total out of the main total":N+" out of "+N)+".",
+"- Before giving me the ZIP, check that the question counts are right, every question has an answer, every question is written to cmi.interactions with its correct answer, and a full-marks attempt reports "+(out==="main"?"the main total out of the main total":N+" out of "+N)+".",
 "",
 "Finish with a 3-line note: the number of questions per section, the main total, and that Schoology needs \"Enable SCORM Grading\" ticked with the item's maximum points set to "+pts+"."
   ].join("\n")
