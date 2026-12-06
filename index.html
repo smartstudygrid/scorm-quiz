@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz to Schoology SCORM – Prompt Builder</title>
+<style>
+:root{--bg:#faf5e8;--card:#ffffff;--ink:#1c2740;--muted:#6b7694;--line:#e4dcc6;--navy:#0f2447;--gold:#c9a24a;--btn:#0f2447;--btnink:#ffffff;--field:#ffffff;--ok:#1f6b2b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1630;--card:#142446;--ink:#eef1f8;--muted:#a3adc7;--line:#2a3b64;--navy:#e6c97a;--gold:#c9a24a;--btn:#e6c97a;--btnink:#0f2447;--field:#0f1d3a;--ok:#7fd48a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1630;--card:#142446;--ink:#eef1f8;--muted:#a3adc7;--line:#2a3b64;--navy:#e6c97a;--gold:#c9a24a;--btn:#e6c97a;--btnink:#0f2447;--field:#0f1d3a;--ok:#7fd48a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+h1{font:400 34px/1.15 Georgia,serif;color:var(--navy);margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:18px 18px 20px;margin-bottom:16px}
+.card h2{font:400 22px/1.2 Georgia,serif;color:var(--navy);margin:0 0 4px}
+.card h2 span{display:inline-block;background:var(--gold);color:#0f2447;font:600 13px/1 system-ui,sans-serif;border-radius:20px;padding:5px 9px;margin-right:8px;vertical-align:3px}
+.card p{margin:4px 0 12px;color:var(--muted);font-size:15px}
+label.f{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--field);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--field);border-radius:10px;padding:9px 13px;cursor:pointer;font-size:15px}
+.opts label:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.hint{font-size:13px;color:var(--muted);margin:5px 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--btn);color:var(--btnink);border:0;border-radius:10px;padding:12px 18px;font:600 15px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+textarea#out{display:none;min-height:300px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.msg{min-height:22px;font-size:14px;color:var(--ok);margin-top:8px}
+.warn{color:var(--muted);font-size:14px}
+ol{margin:6px 0 0;padding-left:22px}ol li{margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Quiz to Schoology SCORM</h1>
+  <p class="sub">Answer a few questions, get a ready-made prompt, and use it with Claude or ChatGPT to turn your quiz into a SCORM package.</p>
+
+  <div class="card">
+    <h2><span>1</span>Download the quiz template</h2>
+    <p>You will attach this file, together with your quiz, when you use the prompt.</p>
+    <a class="btn" href="https://drive.google.com/uc?export=download&amp;id=1bxWfJJ0yi3VwFAN4L9uJnyYCLDHuXrTX" target="_blank" rel="noopener">⬇ Download Quiz_Template_SCORM.zip</a>
+  </div>
+
+  <div class="card">
+    <h2><span>2</span>Tell us about your quiz</h2>
+    <label class="f" for="tn">Your name (shown as the teacher at the bottom of the quiz)</label>
+    <input type="text" id="tn" placeholder="e.g. Sara Ahmed" autocomplete="name">
+    <label class="f" for="qt">Quiz title</label>
+    <input type="text" id="qt" placeholder="e.g. Quarter 2 Quiz">
+    <div class="row">
+      <div><label class="f" for="dp">Department</label><input type="text" id="dp" value="English Department"></div>
+      <div><label class="f" for="tl">Time limit (minutes)</label><input type="number" id="tl" value="60" min="5" max="240"></div>
+    </div>
+    <label class="f">Final mark in the Schoology gradebook</label>
+    <div class="opts" id="outopts">
+      <label><input type="radio" name="out" value="6"> Out of 6</label>
+      <label><input type="radio" name="out" value="10" checked> Out of 10</label>
+      <label><input type="radio" name="out" value="main"> Keep out of the main questions</label>
+    </div>
+    <p class="hint">The quiz converts the score for you. Example: 14 out of 15 becomes 5.6 out of 6.</p>
+    <label class="f">Where is the answer key?</label>
+    <div class="opts">
+      <label><input type="radio" name="ak" value="doc" checked> Inside my quiz document</label>
+      <label><input type="radio" name="ak" value="file"> In a separate file I will attach</label>
+      <label><input type="radio" name="ak" value="paste"> I will paste it in the chat</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span>3</span>Your prompt</h2>
+    <p id="ready" class="warn">Complete the above details to get your prompt here.</p>
+    <textarea id="out" readonly aria-label="Generated prompt"></textarea>
+    <div class="acts" id="acts" style="display:none">
+      <button class="btn" id="copy" disabled>Copy prompt</button>
+      <button class="btn o" id="dl" disabled>⬇ Download prompt (.txt)</button>
+    </div>
+    <div class="msg" id="msg" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2><span>4</span>Use it</h2>
+    <ol>
+      <li>Open Claude or ChatGPT and start a new chat.</li>
+      <li>Attach your quiz (PDF or Word) and <b>Quiz_Template_SCORM.zip</b>.</li>
+      <li>Paste the prompt and send it.</li>
+      <li>Download the ZIP it gives you and upload it to Schoology as a SCORM package. Tick <b>Enable SCORM Grading</b> and set the item’s maximum points to <b id="pts">10</b>.</li>
+      <li>Test it once with a student account before you release it.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+function radio(n){var r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:""}
+function build(){
+  var tn=$("tn").value.trim(),qt=$("qt").value.trim(),dp=$("dp").value.trim()||"English Department";
+  var tl=parseInt($("tl").value,10);if(!(tl>=5&&tl<=240))tl=60;
+  var out=radio("out"),ak=radio("ak"),N=out==="main"?"":out;
+  var outLine=out==="main"
+    ?"- Final mark: keep it out of the number of main questions. In the template, set the line var OUT_OF=...; to var OUT_OF=0;"
+    :"- Final mark: the student's mark must be converted to be out of "+N+". In the template, set the line var OUT_OF=...; to var OUT_OF="+N+";";
+  var akLine={doc:"The answer key is inside my quiz document.",file:"The answer key is in a separate file that I attached.",paste:"I will paste the answer key in my next message. Wait for it before building."}[ak];
+  var pts=out==="main"?"the number of main questions":N;
+  return [
+"I have attached my quiz document and a SCORM template package (Quiz_Template_SCORM.zip). Convert my quiz into a SCORM 1.2 package for Schoology by reusing the template and replacing only the quiz content.",
+"",
+"- Keep the template's design, screens, timer, scoring and scorm.js exactly as they are. Change only: the quiz title, tasks, reading texts, questions, options, answer key, time limit, header line, footer teacher name and the OUT_OF value below.",
+"- Copy all text word for word from my document. Do not correct, shorten or reword anything.",
+"- Quiz title: "+qt+".",
+"- Header line: Al-Rowad International Schools · "+dp+".",
+"- Footer: change the name after \"Teacher:\" to "+tn+". Leave \"Designed by Amanullah Khan\" as it is.",
+"- Time limit: "+tl+" minutes. Update the timer and the welcome text.",
+"- "+akLine+" If any answer is missing, ask me. Never guess answers.",
+"- The section called \"Bonus Questions\" always has 3 questions. Every other question is a main question, and the number of main questions can be anything (for example 15, 17 or 18) in any number of tasks. Each question is 1 mark. The bonus marks cover mistakes in the main questions, and the score is capped at the main total (as the template already does).",
+outLine,
+"- After submission students see only \"Your quiz has been submitted.\" and a Close button.",
+"- If any question is not single-answer choice, or has an image or diagram you cannot reproduce, tell me before building.",
+"- Give me a ZIP with imsmanifest.xml, index.html and scorm.js at the root of the ZIP (not inside a folder). If you cannot create a ZIP, give me the three files in full and tell me to select the files and compress them.",
+"- Before giving me the ZIP, check that the question counts are right, every question has an answer, and a full-marks attempt reports "+(out==="main"?"the main total out of the main total":N+" out of "+N)+".",
+"",
+"Finish with a 3-line note: the number of questions per section, the main total, and that Schoology needs \"Enable SCORM Grading\" ticked with the item's maximum points set to "+pts+"."
+  ].join("\n")
+}
+function refresh(){
+  var ok=$("tn").value.trim()&&$("qt").value.trim();
+  $("out").value=ok?build():"";
+  $("copy").disabled=!ok;$("dl").disabled=!ok;
+  $("out").style.display=ok?"block":"none";$("acts").style.display=ok?"flex":"none";if(!ok)$("msg").textContent="";
+  $("ready").style.display=ok?"none":"block";
+  $("pts").textContent=radio("out")==="main"?"the number of main questions":radio("out");
+}
+var dlApi=null;
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",refresh)});
+$("copy").onclick=function(){
+  var t=$("out").value;
+  function done(ok){$("msg").textContent=ok?"Prompt copied. Paste it into Claude or ChatGPT.":"Could not copy automatically. Select the text above and copy it.";}
+  function fb(){try{$("out").select();done(document.execCommand("copy"))}catch(e){done(false)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},fb)}else fb()
+};
+$("dl").onclick=function(){
+  var name=($("qt").value.trim().replace(/[^\w\- ]+/g,"").replace(/\s+/g,"_")||"quiz")+"_prompt.txt";
+  if(!dlApi){try{var b=new Blob([$("out").value],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();$("msg").textContent="Prompt downloaded."}catch(x){$("msg").textContent="Download is not available here. Use Copy prompt instead."}return}
+  dlApi.save({filename:name,data:$("out").value}).then(function(){$("msg").textContent="Prompt downloaded."},function(e){if(e&&e.code!=="declined")$("msg").textContent="Download is not available here. Use Copy prompt instead."})
+};
+try{if(window.claude&&window.claude.use){window.claude.use("downloads").then(function(d){dlApi=d;refresh()},function(){})}}catch(e){}
+refresh();
+</script>
+</body>
+</html>
